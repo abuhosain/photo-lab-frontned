@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Clipping Service Reviews</title>
+    <!-- Tailwind CSS (CDN as requested for valid single file usage without build step) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Internal CSS for custom overrides and Swiper specific styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fbff; /* Light blueish bg from image */
+        }
+
+        /* Custom Swiper Pagination/Thumbs styles */
+        .swiper-slide-thumb-active img {
+            border-color: #0ea5e9; /* Sky 500 */
+            transform: scale(1.1);
+        }
+        
+        .thumb-avatar {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .thumb-avatar:hover {
+            border-color: #bae6fd;
+        }
+
+        /* Play button overlay */
+        .play-button {
+            background: rgba(56, 189, 248, 0.9);
+            backdrop-filter: blur(4px);
+            transition: transform 0.2s;
+        }
+        
+        .play-button:hover {
+            transform: scale(1.1) translate(-50%, -50%);
+        }
+
+        /* Custom Navigation Arrows */
+        .custom-nav-btn {
+            transition: all 0.2s;
+        }
+        .custom-nav-btn:hover {
+            background-color: #0ea5e9;
+            color: white;
+            border-color: #0ea5e9;
+        }
+
+        /* Decorative blobs */
+        .blob-1 {
+            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        }
+        .blob-2 {
+            border-radius: 73% 27% 59% 41% / 57% 59% 41% 43%;
+        }
+
+        .testimonial-gradient {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+
+    <!-- Decorative Background Elements (Blobs) -->
+    <div class="absolute top-20 -left-20 w-96 h-96 bg-blue-200/50 blob-1 mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+    <div class="absolute bottom-20 -left-20 w-96 h-96 bg-cyan-200/50 blob-2 mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+
+    <!-- Main Content Card -->
+    <div class="bg-white rounded-3xl shadow-xl w-full max-w-5xl p-6 md:p-10 relative z-10 flex flex-col md:flex-row gap-8">
+        
+        <!-- Left Side: Main Slider (Images/Video) -->
+        <div class="w-full md:w-1/2 flex flex-col gap-6">
+            <!-- Main Swiper -->
+            <div class="swiper mainSwiper w-full rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-gray-100 relative group">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide relative">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop" alt="Seb Chandler" class="w-full h-full object-cover">
+                        <!-- Play Button (Mockup) -->
+                        <button class="play-button absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center text-white shadow-lg cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8 ml-1">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" />
+                            </svg>
+                        </button>
+                        <!-- Gradient Overlay & Content -->
+                        <div class="testimonial-gradient absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-xl font-bold text-sky-400">Seb Chandler</h3>
+                            <p class="text-sm font-medium opacity-90">Seb Chandler Photography</p>
+                            <!-- Stars -->
+                            <div class="flex text-amber-400 mt-2 gap-1">
+                                <span class="bg-sky-500/0 text-lg">★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" alt="John Doe" class="w-full h-full object-cover">
+                        <div class="testimonial-gradient absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-xl font-bold text-sky-400">John Doe</h3>
+                            <p class="text-sm font-medium opacity-90">Creative Director, Artify</p>
+                            <div class="flex text-amber-400 mt-2 gap-1">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide relative">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop" alt="Michael Smith" class="w-full h-full object-cover">
+                        <div class="testimonial-gradient absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-xl font-bold text-sky-400">Michael Smith</h3>
+                            <p class="text-sm font-medium opacity-90">CEO, TechStart</p>
+                            <div class="flex text-amber-400 mt-2 gap-1">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="swiper-slide relative">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" alt="Sarah Wilson" class="w-full h-full object-cover">
+                        <div class="testimonial-gradient absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-xl font-bold text-sky-400">Sarah Wilson</h3>
+                            <p class="text-sm font-medium opacity-90">Freelance Editor</p>
+                            <div class="flex text-amber-400 mt-2 gap-1">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="swiper-slide relative">
+                        <img src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?q=80&w=800&auto=format&fit=crop" alt="David Lee" class="w-full h-full object-cover">
+                        <div class="testimonial-gradient absolute bottom-0 left-0 right-0 p-6 text-white">
+                            <h3 class="text-xl font-bold text-sky-400">David Lee</h3>
+                            <p class="text-sm font-medium opacity-90">Studio Manager</p>
+                            <div class="flex text-amber-400 mt-2 gap-1">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls: Buttons + Pagination Indicator -->
+            <div class="flex items-center justify-between w-full px-4">
+                <!-- Prev Button -->
+                <button class="custom-nav-btn prev-btn w-10 h-10 rounded-full border-2 border-sky-400 text-sky-400 flex items-center justify-center hover:bg-sky-400 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                    </svg>
+                </button>
+                
+                <!-- Page Indicator -->
+                <div class="text-sm font-semibold text-gray-500 tracking-wider">
+                    <span id="current-slide">1</span> - <span id="total-slides">5</span>
+                </div>
+
+                <!-- Next Button -->
+                <button class="custom-nav-btn next-btn w-10 h-10 rounded-full border-2 border-sky-400 text-sky-400 flex items-center justify-center hover:bg-sky-400 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Side: Content & Reviewers -->
+        <div class="w-full md:w-1/2 flex flex-col justify-center space-y-8">
+            <div class="space-y-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
+                    What Photographers, Business Owners and Influencers Say About Our <span class="text-sky-500">Photo Clipping Path Service</span>
+                </h2>
+                <p class="text-gray-500 leading-relaxed">
+                    Discover why thousands of professionals trust us with their image editing needs. High quality, fast turnaround, and exceptional support.
+                </p>
+            </div>
+
+            <!-- Thumbnails Slider (The "Man Icon" control) -->
+            <div class="w-full">
+                <div class="swiper thumbsSwiper py-4">
+                    <div class="swiper-wrapper">
+                        <!-- Thumb 1 -->
+                        <div class="swiper-slide !w-auto cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&auto=format&fit=crop" class="thumb-avatar w-14 h-14 rounded-full object-cover">
+                        </div>
+                        <!-- Thumb 2 -->
+                        <div class="swiper-slide !w-auto cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" class="thumb-avatar w-14 h-14 rounded-full object-cover opacity-70 group-hover:opacity-100">
+                        </div>
+                        <!-- Thumb 3 -->
+                        <div class="swiper-slide !w-auto cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop" class="thumb-avatar w-14 h-14 rounded-full object-cover opacity-70 group-hover:opacity-100">
+                        </div>
+                         <!-- Thumb 4 -->
+                         <div class="swiper-slide !w-auto cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" class="thumb-avatar w-14 h-14 rounded-full object-cover opacity-70 group-hover:opacity-100">
+                        </div>
+                         <!-- Thumb 5 -->
+                         <div class="swiper-slide !w-auto cursor-pointer group">
+                            <img src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?q=80&w=150&auto=format&fit=crop" class="thumb-avatar w-14 h-14 rounded-full object-cover opacity-70 group-hover:opacity-100">
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="inline-flex items-center mt-6 text-sm font-bold text-gray-700 hover:text-sky-500 transition-colors">
+                    SEE MORE REVIEWS 
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 ml-2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Init Script -->
+    <script>
+        // Initialize Thumbs Swiper (The "Man Icons")
+        var thumbsSwiper = new Swiper(".thumbsSwiper", {
+            spaceBetween: 10,
+            slidesPerView: 'auto',
+            freeMode: true,
+            watchSlidesProgress: true,
+        });
+
+        // Initialize Main Swiper
+        var mainSwiper = new Swiper(".mainSwiper", {
+            spaceBetween: 20,
+            effect: 'fade', // Fade effect for cleaner transitions
+            fadeEffect: {
+                crossFade: true
+            },
+            thumbs: {
+                swiper: thumbsSwiper,
+            },
+            navigation: {
+                nextEl: ".next-btn",
+                prevEl: ".prev-btn",
+            },
+            on: {
+                slideChange: function () {
+                    updateCounter(this);
+                },
+                init: function() {
+                    updateCounter(this);
+                }
+            }
+        });
+
+        function updateCounter(swiper) {
+            const current = swiper.realIndex + 1;
+            const total = swiper.slides.length;
+            document.getElementById('current-slide').innerText = current;
+            document.getElementById('total-slides').innerText = total;
+        }
+    </script>
+</body>
+</html>
